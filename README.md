@@ -4,9 +4,9 @@
 
 **My developer soul here.**
 
-The rules and skills my AI agents take into every project: how I plan, write, check and review code.
-I use it every day to ship products with agents: they plan first, prove a bug before fixing it
-and check their own work before they say "done".
+The rules and skills my AI agents take into every project.
+They reflect me as a developer: check everything, get every detail right and deliver the best quality I can.
+In your project your rules come first, and my set adapts to them.
 
 ## How it works
 
@@ -17,10 +17,13 @@ to use there, which commands to run, and where the project does things its own w
 ~/.agents
 ├── rules/    always on: how the agent talks, checks facts and learns
 ├── skills/   called when needed: plan, debug, review, commit
-└── packs/    for some projects only: vue, nuxt, backend, monorepo, design
+├── packs/    for some projects only: vue, nuxt, backend, monorepo, design
+└── scripts/  marks of what is checked, count of how skills are used
 ```
 
 When I correct the agent, it writes the lesson down as a rule without asking, so I do not have to say it twice.
+Every check, from code review to speed, leaves a mark in git, so the next one looks only at what changed.
+Once a month the agent counts which skills were used and what they found, and suggests what to improve or delete.
 The adapter carries my name and contacts: taking this for yourself, replace them first.
 Rules about me personally and skills by other people live in a separate private repository.
 
@@ -72,7 +75,7 @@ The full template is [here](skills/adapt-project/templates/adapter.md).
 | `performance-check` | Measures a page, an API or a query, fixes the cause, measures again |
 | `browser-qa` | Clicks through a feature like a human tester |
 | `radar` | Weekly look at new practices; compares them with this set and suggests |
-| `retro` | Looks back at a hard session and suggests what to improve |
+| `retro` | Looks back at a hard session, reviews which skills are worth keeping |
 | `adapt-project` | Connects a project through the adapter |
 | `adopt-rule` | Decides whether a new rule deserves a place here |
 | `commit-safe`, `create-pr` | Commits and pull requests, only when asked |

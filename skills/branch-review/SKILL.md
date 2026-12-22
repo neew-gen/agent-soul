@@ -32,21 +32,14 @@ Collect the project's rules first and read the diff with them:
 
 ## Coverage
 
-What was checked is kept in git, not in the chat's memory. Script: [`scripts/review-snapshot.sh`](scripts/review-snapshot.sh),
-call it by its full path in `~/.agents/skills/branch-review/scripts/` from the root of the reviewed repository.
+What was checked is kept in git, not in the chat's memory: `~/.agents/rules/check-coverage.md`, kind `code`.
 
-- **Snapshot**: a commit of the working copy with uncommitted changes under `refs/branch-review/<id>`. Local, an ordinary push does not send it.
-- **Note**: `$(review-snapshot.sh notes-dir)/<id>.md`: what was read, base, snapshot, verdict, findings, "not checked".
-- **`<id>`**: `YYYYMMDD-HHMM-<scope>`. `-full` is the whole branch with uncommitted changes, `-delta` is everything after the last full one.
-  Only these count as a checked base; any other scope (`uncommitted`, a part of the branch) is partial.
-
-**Before the review:** `review-snapshot.sh list`. This branch has a snapshot → read only `review-snapshot.sh delta` and
-`review-snapshot.sh diff -- <path>`, the rest is "already checked, review <id>". No snapshot → the whole branch.
-The user named a narrower scope → review only it and save it as partial.
-Take `review-snapshot.sh current` at once: this is the state you are reading.
-
-**After the report:** `review-snapshot.sh save <id> <sha from current>` and the note. Fixes of findings are a new delta.
-A branch in parts → each part has its own `<id>` and paths in the note.
+- **Before:** `coverage.sh code list`. This branch has a mark → read only `coverage.sh code delta` and `coverage.sh code diff -- <path>`,
+  the rest is "already checked, review <id>". No mark → the whole branch.
+- Take `coverage.sh code current` at once: this is the state you are reading.
+- **After the report:** `coverage.sh code mark <scope> <sha from current> <found> <fixed>`. `full` is the whole branch with uncommitted changes,
+  `delta` is everything after the last mark. The user named a narrower scope → its own name, it counts as partial.
+- The note: what was read, base, verdict, findings, "not checked". A branch in parts → each part has its own mark and paths in the note.
 
 ## Steps
 
@@ -67,7 +60,7 @@ Request: `$ARGUMENTS`: base, uncommitted only, special instructions, "no subagen
 6. **Verify the findings.** Reread each in the current file and name the scenario: input or state → wrong result.
    No scenario → lower it or drop it; there is no P0 or P1 without one. Join duplicates.
    P0 or P1 are left → "Rechecking P0 and P1" below.
-7. **Report and snapshot.**
+7. **Report and mark.**
 
 ## Subagents
 

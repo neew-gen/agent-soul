@@ -21,7 +21,7 @@ const statOf = (path) => lstatSync(join(ROOT, path), { throwIfNoEntry: false });
 /** Paths of private items relative to the set, for example `rules/reply-language.md`. */
 export const readPrivateItems = () => {
   const packs = list(join(PRIVATE, 'packs')).flatMap((pack) => ['rules', 'skills'].flatMap((kind) => list(join(pack, kind))));
-  const single = ['rule-log.md', 'radar'].map((name) => join(PRIVATE, name)).filter((path) => existsSync(join(ROOT, path)));
+  const single = ['rule-log.md', 'radar', 'usage'].map((name) => join(PRIVATE, name)).filter((path) => existsSync(join(ROOT, path)));
   return [...['rules', 'skills', 'hooks'].flatMap((folder) => list(join(PRIVATE, folder))), ...packs, ...single].map((path) => relative(PRIVATE, path));
 };
 

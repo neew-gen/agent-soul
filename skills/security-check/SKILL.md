@@ -49,6 +49,8 @@ Where secrets live and who may start a deploy is visible only in the repository 
 
 ## Full check of a project
 
+Marks: `~/.agents/rules/check-coverage.md`, kind `security`. A mark exists → step 2 only for what changed, step 1 always.
+
 1. All three checks of the script.
 2. Code: draw up the entries: requests, WebSocket events, notifications from other services, queues, file upload, the admin area.
    Go through them by the [branch-review checklist](../branch-review/security-checklist.md), starting with money, sign-in and rights.

@@ -11,9 +11,10 @@
  * State lives in `~/.agents/remarks.local/`, which git ignores.
  */
 import { createHash } from 'node:crypto';
-import { appendFileSync, closeSync, existsSync, fstatSync, mkdirSync, openSync, readFileSync, readSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { appendFileSync, closeSync, existsSync, fstatSync, mkdirSync, openSync, readFileSync, readSync, readdirSync, realpathSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { basename, dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const STATE_DIR = join(homedir(), '.agents/remarks.local');
 const OFF_FILE = join(STATE_DIR, 'off');
@@ -27,7 +28,7 @@ const MAX_SHOWN = 5;
 const QUOTE_LENGTH = 300;
 
 /** Signs of a remark about how the agent works. Plain "не надо" or "всегда" mostly belong to feature requests. */
-const REMARK = new RegExp(
+export const REMARK = new RegExp(
   [
     'я (?:же |уже |тебе |тебя )*(?:просил|говорил|сказал|писал|объяснял)\\p{L}*',
     '(?:мы|с тобой) же (?:договор|решил|обсужд)\\p{L}*',
@@ -82,7 +83,7 @@ const readNewPart = (path, offset) => {
 };
 
 /** Words the user typed. Pasted instructions of other agents, tool results and summaries have another origin. */
-const getUserText = (entry) => {
+export const getUserText = (entry) => {
   if (entry.isSidechain) return '';
   if (entry.type === 'user' && entry.origin?.kind === 'human' && !entry.isMeta) return toText(entry.message?.content);
   const queued = entry.type === 'attachment' && entry.attachment?.type === 'queued_command' ? entry.attachment : null;
@@ -185,24 +186,27 @@ const runHook = () => {
   console.log(JSON.stringify({ hookSpecificOutput: { hookEventName: 'UserPromptSubmit', additionalContext } }));
 };
 
-const [command, argument] = process.argv.slice(2);
-if (command === 'scan') {
-  const found = findMissed(readFileSync(argument, 'utf8'));
-  console.log(found.map(({ at, text }) => `${at}  ${toQuote(text)}`).join('\n') || 'Nothing found.');
-} else if (command === 'off') {
-  mkdirSync(STATE_DIR, { recursive: true });
-  writeFileSync(OFF_FILE, '');
-  console.log('off');
-} else if (command === 'on') {
-  rmSync(OFF_FILE, { force: true });
-  console.log('on');
-} else if (command === 'status') {
-  console.log(existsSync(OFF_FILE) ? 'off' : 'on');
-} else {
-  // A broken check must never stop the user's message.
-  try {
-    runHook();
-  } catch (error) {
-    console.error(`missed-remarks: ${error.message}`);
+const main = ([command, argument]) => {
+  if (command === 'scan') {
+    const found = findMissed(readFileSync(argument, 'utf8'));
+    console.log(found.map(({ at, text }) => `${at}  ${toQuote(text)}`).join('\n') || 'Nothing found.');
+  } else if (command === 'off') {
+    mkdirSync(STATE_DIR, { recursive: true });
+    writeFileSync(OFF_FILE, '');
+    console.log('off');
+  } else if (command === 'on') {
+    rmSync(OFF_FILE, { force: true });
+    console.log('on');
+  } else if (command === 'status') {
+    console.log(existsSync(OFF_FILE) ? 'off' : 'on');
+  } else {
+    // A broken check must never stop the user's message.
+    try {
+      runHook();
+    } catch (error) {
+      console.error(`missed-remarks: ${error.message}`);
+    }
   }
-}
+};
+
+if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) main(process.argv.slice(2));

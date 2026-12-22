@@ -20,6 +20,8 @@ Do not write "done" or "fixed" until this is finished:
 
 1. **Leftovers.** Delete unused exports, types, translation keys, styles; use only in a test does not count. Names say what
    the code does now, not what was planned at first. Do not clean other people's code outside the task.
+   Moved or renamed something → update every place that uses it, the user's other projects too, and move the old data. No wrappers
+   or aliases "for compatibility" when all the users of the old name are ours.
 2. **A test for the changed behaviour** in the same turn: a unit test for logic, e2e for the user's path.
    A new test is green → break the code it guards, make sure the test fails, restore the code.
    The test fakes the database or the API → before "fixed", go the real path once: a page or a request, a log without new errors.

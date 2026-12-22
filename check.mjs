@@ -23,7 +23,7 @@ const NAMES_FILE = 'private-names.local.txt';
 const THIRD_PARTY = /^packs\/[^/]+\/skills\//;
 const PRIVATE = 'private.local/';
 /** The agent creates these files itself, so a fresh copy does not have them. */
-const CREATED_LATER = /^(?:rule-log\.md|radar\/)/;
+const CREATED_LATER = /^(?:rule-log\.md|(?:radar|usage)(?:\/|$))/;
 
 const problems = [];
 const report = (file, line, text) => problems.push(`${file}${line ? `:${line}` : ''}  ${text}`);

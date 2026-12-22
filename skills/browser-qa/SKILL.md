@@ -15,6 +15,8 @@ You go through a feature by hand, like a tester. The result is a report in chat.
 The address, commands, test sign-in and screens are in the adapter; no adapter → in the project docs. Local or
 test environment only, never production. No sign-in → ask the user to sign in, do not guess a password.
 
+Marks: `~/.agents/rules/check-coverage.md`, kind `browser`. A mark exists → `affected` is counted from it; smoke runs every time.
+
 ## Steps
 
 1. **Scope.** What the user named → the spec (every FR) → `git diff` against the default branch. Unclear → one question.

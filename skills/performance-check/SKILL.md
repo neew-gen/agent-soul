@@ -16,6 +16,9 @@ Already good → say so and stop.
 Asked only to check → report, change nothing. Read only the section the task touches.
 Commands, addresses and test data are in the adapter. **Load goes only to localhost, never to production.**
 
+Marks: `~/.agents/rules/check-coverage.md`, kind `speed`. A mark exists → measure only the pages and endpoints the changes reach and compare
+with the numbers in its note. Something is slow right now → measure it, whatever the mark says.
+
 ## Conditions
 
 - Measure a production build, not the dev server. Same machine, same data, nothing heavy running next to it.

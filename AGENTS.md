@@ -5,6 +5,7 @@ Everything user-level lives in **`~/.agents/`** and is model-agnostic. Edit only
 - `~/.agents/rules/<name>.md` — frontmatter `description`, `apply: always | paths | on-demand`, `paths:` (only for `apply: paths`)
 - `~/.agents/skills/<name>/SKILL.md`
 - `~/.agents/packs/<pack>/{rules,skills}/` — not loaded by themselves; a project adapter opts in (`~/.agents/packs/README.md`)
+- `~/.agents/scripts/` — `coverage.sh` (what is already checked), `skill-usage.mjs` (which skills are used and help)
 - `~/.agents/AGENTS.md` — this file
 - `~/.agents/private.local/` — the private part with the same layout, a separate git repository. Every file lives in one place only
 

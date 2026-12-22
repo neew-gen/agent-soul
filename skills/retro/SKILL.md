@@ -3,7 +3,7 @@ name: retro
 description: >-
   Look back over a coding session and propose changes to the agent's environment — checks, rules, pointers, access — so
   the same trouble does not repeat. Proposes only, changes nothing until the user picks. Use after a hard session, and
-  for ретро, разбери сессию, что пошло не так, почему так долго, чему научиться из сессии, retro, /retro. Not for a
+  for ретро, какие навыки полезны, что убрать из навыков, разбери сессию, что пошло не так, почему так долго, чему научиться из сессии, retro, /retro. Not for a
   verdict on the code (branch-review) and not for one remark from the user (adopt-rule).
 ---
 
@@ -24,6 +24,20 @@ Propose only. A smooth session → say so, do not invent findings.
    why did it not work; rejected before according to `~/.agents/rule-log.md` → do not propose it again.
 5. **Show** five at most, the most expensive first. For each: what happened, the cause, what to change and where.
 6. The user picked → make the change. Record rules by the `adopt-rule` skill: place, neutral wording, log.
+
+## Review of the skills
+
+Once a month from `radar`, or on request. `node ~/.agents/scripts/skill-usage.mjs report`: uses, results of checks, remarks after a use.
+
+1. Numbers are a hint, not a verdict. "Stands out" → find the reason in the skill's text and in the logs of those sessions.
+   - not used → is it rare by nature (`nuxt-landing`), does its description miss the user's words, or is it not needed?
+   - checks find nothing → the project is clean or the check is weak? Try it on a known mistake.
+   - remarks after a use → what exactly was wrong; a repeated one goes into the skill.
+2. Propose for each: keep, improve (what exactly), join with another, delete. Rejected before in `rule-log.md` → do not repeat.
+3. The user decides. Deleted or changed → a line in `rule-log.md` by the `adopt-rule` skill.
+
+During work a skill clearly helped, was useless or did harm, and there is a fact → `skill-usage.mjs outcome <skill> helped|useless|harmful "why"`,
+in English, without project names.
 
 ## Where to fix
 
