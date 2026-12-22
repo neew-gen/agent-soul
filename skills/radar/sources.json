@@ -1,0 +1,20 @@
+{
+  "sources": [
+    { "id": "claude-code", "repo": "anthropics/claude-code", "watch": "releases", "why": "new features and changes that make our rules or scripts outdated", "usedIn": ["AGENTS.md", "sync-agents.mjs", "hooks", "skills"] },
+    { "id": "anthropic-skills", "repo": "anthropics/skills", "watch": "commits", "paths": ["skills"], "why": "how the authors of the format write skills" },
+    { "id": "mattpocock", "repo": "mattpocock/skills", "watch": "commits", "paths": ["skills"], "why": "source of ideas", "usedIn": ["skills/retro", "skills/sdd", "skills/root-cause"] },
+    { "id": "superpowers", "repo": "obra/superpowers", "watch": "releases", "why": "source of ideas", "usedIn": ["skills/root-cause"] },
+    { "id": "openspec", "repo": "Fission-AI/OpenSpec", "watch": "releases", "why": "source of ideas", "usedIn": ["skills/sdd"] },
+    { "id": "osmani-agent-skills", "repo": "addyosmani/agent-skills", "watch": "releases", "why": "engineering workflow" },
+    { "id": "osmani-web-quality", "repo": "addyosmani/web-quality-skills", "watch": "commits", "paths": ["skills"], "why": "source of ideas", "usedIn": ["skills/performance-check", "packs/nuxt/rules/performance.md"] },
+    { "id": "cloudflare-web-perf", "repo": "cloudflare/skills", "watch": "commits", "paths": ["skills/web-perf"], "why": "source of ideas", "usedIn": ["skills/performance-check"] },
+    { "id": "trailofbits", "repo": "trailofbits/skills", "watch": "commits", "paths": ["plugins"], "why": "source of ideas; CC BY-SA, never copy the text", "usedIn": ["skills/branch-review", "skills/security-check"] },
+    { "id": "sentry", "repo": "getsentry/skills", "watch": "commits", "paths": ["skills"], "why": "source of ideas", "usedIn": ["skills/branch-review", "skills/security-check"] },
+    { "id": "vue-best-practices", "repo": "vuejs-ai/skills", "watch": "commits", "paths": ["skills/vue-best-practices"], "why": "third-party skill we keep", "usedIn": ["packs/vue/skills/vue-best-practices"] },
+    { "id": "impeccable", "repo": "pbakaus/impeccable", "watch": "releases", "tags": "^skill-", "why": "third-party skill we keep", "usedIn": ["packs/design/skills/impeccable"] },
+    { "id": "nuxt", "repo": "nuxt/nuxt", "watch": "releases", "why": "stack", "usedIn": ["packs/nuxt", "skills/nuxt-landing"] },
+    { "id": "vue", "repo": "vuejs/core", "watch": "releases", "why": "stack", "usedIn": ["packs/vue"] },
+    { "id": "nest", "repo": "nestjs/nest", "watch": "releases", "why": "stack", "usedIn": ["packs/backend"] },
+    { "id": "google-search", "feed": "https://developers.google.com/search/updates/search_docs_updates.rss", "why": "SEO", "usedIn": ["packs/nuxt/rules/seo.md"] }
+  ]
+}

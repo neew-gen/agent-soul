@@ -1,0 +1,15 @@
+{
+  "dev": "nuxt dev",
+  "build": "nuxt build",
+  "generate": "nuxt generate",
+  "preview": "serve .output/public --listen __PREVIEW_PORT__",
+  "lint": "eslint .",
+  "typecheck": "nuxt typecheck",
+  "format": "prettier --write .",
+  "test": "vitest run",
+  "test:e2e": "playwright test --grep-invert @visual",
+  "test:visual": "sh scripts/visual.sh",
+  "postinstall": "nuxt prepare",
+  "check": "npm run lint && npm run typecheck && npm test && npm run generate && npm run test:e2e && npm run test:visual",
+  "og-images": "node scripts/og-images.ts"
+}

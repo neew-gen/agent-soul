@@ -1,0 +1,41 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(//**/.env)",
+      "Read(//**/.env.local)",
+      "Read(//**/.env.*.local)",
+      "Read(//**/.env.development)",
+      "Read(//**/.env.development.*)",
+      "Read(//**/.env.production)",
+      "Read(//**/.env.production.*)",
+      "Read(//**/.env.staging)",
+      "Read(//**/.env.staging.*)",
+      "Read(//**/.env.test)",
+      "Read(//**/.env.test.*)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|MultiEdit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$HOME/.agents/sync-agents.mjs\" --global --hook"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$HOME/.agents/hooks/missed-remarks.mjs\" 2>/dev/null || true",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
