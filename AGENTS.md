@@ -36,4 +36,6 @@ project's commands, paths, UI matrix and deviations from the user-level defaults
 - The user's own remarks become rules at once, without asking, unless they contradict an existing rule (`rules/learn-from-remarks.md`). Rules from other projects,
   people or the internet need the user's consent. Both go through the `adopt-rule` skill.
 - Priority: user's request → project's own rules → adapter → user-level skill.
-- No adapter → take commands and conventions from the project's own docs and configs, never guess; do not create one unasked.
+- No adapter in the user's own project (the remote is under their account or there is no remote, and nobody else commits) → connect it at once
+  by the `adapt-project` skill, before the first task, and say so in one line. Someone else's or a work project → ask first; until then take
+  commands and conventions from its docs and configs, never guess. The hook `hooks/adapter-check.mjs` reports a project that is not connected.

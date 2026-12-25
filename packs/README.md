@@ -8,6 +8,8 @@ it uses, and the agent reads a file when the task touches it. Always-useful skil
 | `core` | commit-message, code-comments, files, e2e, product-judgment-pushback | — |
 | `vue` | vue-component-shape | vue-best-practices |
 | `nuxt` (with `vue`) | nuxt, css, localization, performance, seo, test | nuxtjs-seo |
+| `react` | react-component-shape, state | — |
+| `next` (with `react`) | next, data, css, localization, performance, seo, test, tooling | — |
 | `backend` | api, concurrency, database, nest-modules, performance, production | — |
 | `monorepo` | contracts, shared-package, workspaces | — |
 | `design` | ui-evidence | impeccable, unslop |

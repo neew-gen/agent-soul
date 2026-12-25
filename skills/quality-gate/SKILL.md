@@ -22,6 +22,7 @@ Do not write "done" or "fixed" until this is finished:
    the code does now, not what was planned at first. Do not clean other people's code outside the task.
    Moved or renamed something → update every place that uses it, the user's other projects too, and move the old data. No wrappers
    or aliases "for compatibility" when all the users of the old name are ours.
+   Text on screen: what you and the user explained to each other in chat is not for the interface. Remove a hint about what is already visible.
 2. **A test for the changed behaviour** in the same turn: a unit test for logic, e2e for the user's path.
    A new test is green → break the code it guards, make sure the test fails, restore the code.
    The test fakes the database or the API → before "fixed", go the real path once: a page or a request, a log without new errors.
@@ -29,6 +30,7 @@ Do not write "done" or "fixed" until this is finished:
    in the user's own project find the cause and fix it in the same task, in a company project show the output and ask.
 4. **Browser**, if the interface changed: open the changed place, click through it, look at screenshots of the adapter's
    screens. None are named → 1440, 1024 and 390 px, all languages and themes. A green e2e does not mean it looks good.
+   The app has sound → checks and tests run muted: the user must not hear them.
    Asked to check a whole feature like a tester → the `browser-qa` skill.
    - A complaint is closed when the path is repeated from the first click and no step gives an error.
    - Changed an action or a shared component → find every place that uses it and check them.
