@@ -12,6 +12,8 @@
     { "id": "sentry", "repo": "getsentry/skills", "watch": "commits", "paths": ["skills"], "why": "source of ideas", "usedIn": ["skills/branch-review", "skills/security-check"] },
     { "id": "vue-best-practices", "repo": "vuejs-ai/skills", "watch": "commits", "paths": ["skills/vue-best-practices"], "why": "third-party skill we keep", "usedIn": ["packs/vue/skills/vue-best-practices"] },
     { "id": "impeccable", "repo": "pbakaus/impeccable", "watch": "releases", "tags": "^skill-", "why": "third-party skill we keep", "usedIn": ["packs/design/skills/impeccable"] },
+    { "id": "ui-ux-pro-max", "repo": "nextlevelbuilder/ui-ux-pro-max-skill", "watch": "releases", "why": "source of ideas; suggested for a new product", "usedIn": ["packs/design/rules/forms.md", "packs/README.md"] },
+    { "id": "unslop", "repo": "heydamir/unslop", "watch": "commits", "paths": ["skills"], "why": "third-party skill we keep", "usedIn": ["packs/design/skills/unslop"] },
     { "id": "nuxt", "repo": "nuxt/nuxt", "watch": "releases", "why": "stack", "usedIn": ["packs/nuxt", "skills/nuxt-landing"] },
     { "id": "vue", "repo": "vuejs/core", "watch": "releases", "why": "stack", "usedIn": ["packs/vue"] },
     { "id": "nest", "repo": "nestjs/nest", "watch": "releases", "why": "stack", "usedIn": ["packs/backend"] },

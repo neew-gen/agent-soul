@@ -20,7 +20,11 @@ Script: `node ~/.agents/skills/radar/scripts/radar.mjs <command>`. Sources: [sou
 1. **`scan`**: what changed since each source was last read. A skipped week is read now, not lost. `NOT READ` → name it in the report.
 2. **Read what may matter**: `notes <id>`, `notes <id> --tag <tag>`, for a commit `gh api repos/<repo>/commits/<sha>`. Read by title first.
    `usedIn` names our files the source touches: they go first. "More not shown" → `notes <id>` gives the whole list. "THE LIST IS CUT" or `[CUT]` → write down what was not read.
-3. **One or two web searches** for a new practice or a new author, on the topics of the set. A good author twice → propose adding the source.
+3. **Look outside the sources**, they show only authors we already know:
+   - popular repositories: `gh api -X GET search/repositories -f q='skill <topic> in:name,description stars:>3000' -f sort=stars -f per_page=50`,
+     and without the topic with `stars:>10000`. Open those that fit the set and are not yet in `findings.md`, `rule-log.md` or the sources;
+   - one or two web searches. Topics take turns: design, code and tests, security, speed and SEO, agent workflow.
+   The whole skill does not fit → look for single rules we lack. A good author twice → propose adding the source.
 4. **Filter.** Already in the set, or rejected in `rule-log.md` → drop. The rest must answer: which real trouble of ours does it remove,
    or what of ours is now wrong? Many stars are not an answer.
 5. **Write every remaining finding** to `findings.md`, even a small one. Only then `mark`. The other order loses findings.
@@ -49,5 +53,5 @@ Only the user rejects. The agent may close as `outdated` when the thing itself i
 - **Take** → by the `adopt-rule` skill, section on someone else's rule: own words, right place, log. Fewer words in the set is a good result too.
 - **Third-party skill** → read the whole diff between our version and the new one, scripts included: a change may carry a harmful command.
   Test versions are not taken. Update the version in `packs/README.md`.
-  A skill without a public repository (`nuxtjs-seo`, `unslop`) is not in the sources: look at its site once a month.
+  A skill without a public repository (`nuxtjs-seo`) is not in the sources: look at its site once a month.
 - Then sync, `check.mjs`, and one question about the commit (`commit-safe`).

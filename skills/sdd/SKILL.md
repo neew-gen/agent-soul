@@ -22,7 +22,7 @@ Spec before code. Nothing is installed in the repository: templates and principl
 |------|---------------|
 | Principles | path from the adapter → project docs → [principles.md](principles.md) |
 | Templates | path from the adapter → [templates/](templates/) |
-| Visual canon | path from the adapter → project docs → neighbouring screens of the project |
+| Visual canon | path from the adapter → project docs → neighbouring screens of the project. A new product has none → `~/.agents/packs/README.md`, "useful for a new product" |
 | System description | path from the adapter → `<specs folder>/system/`, if it exists |
 | Specs folder | path from the adapter → where the project already keeps specs → `specs/` in the project root |
 
